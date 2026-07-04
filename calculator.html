@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#16233d;
+    --teal:#2ec4b6;
+    --coral:#ff6b5c;
+    --paper:#f7f6f2;
+    --key-bg:#233257;
+    --key-op:#ff6b5c;
+    --key-eq:#2ec4b6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    min-height:100vh;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--paper);
+    font-family:'Inter',sans-serif;
+  }
+  .calculator{
+    background:var(--navy);
+    border-radius:28px;
+    padding:24px;
+    width:320px;
+    box-shadow:0 24px 60px rgba(22,35,61,0.3);
+  }
+  .display{
+    background:#0e1729;
+    border-radius:18px;
+    padding:22px 18px;
+    margin-bottom:20px;
+    text-align:right;
+    overflow:hidden;
+  }
+  .display .prev{
+    color:#8b93a5;
+    font-size:0.95rem;
+    min-height:1.2em;
+    word-wrap:break-word;
+  }
+  .display .curr{
+    color:#fff;
+    font-family:'Sora',sans-serif;
+    font-weight:800;
+    font-size:2.2rem;
+    min-height:1.3em;
+    word-wrap:break-word;
+    overflow-wrap:anywhere;
+  }
+  .keys{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+  }
+  button{
+    border:none;
+    border-radius:14px;
+    font-family:'Sora',sans-serif;
+    font-weight:700;
+    font-size:1.15rem;
+    padding:18px 0;
+    cursor:pointer;
+    background:var(--key-bg);
+    color:#fff;
+    transition:filter .15s, transform .1s;
+  }
+  button:active{transform:scale(0.95);}
+  button:hover{filter:brightness(1.15);}
+  .op{background:var(--key-op);}
+  .span-2{grid-column:span 2;}
+  .equals{background:var(--key-eq);color:var(--navy);}
+  .clear, .del{background:#3a4a72;}
+</style>
+</head>
+<body>
+
+<div class="calculator">
+  <div class="display">
+    <div class="prev" id="prev"></div>
+    <div class="curr" id="curr">0</div>
+  </div>
+  <div class="keys">
+    <button class="clear" onclick="clearAll()">AC</button>
+    <button class="del" onclick="deleteLast()">DEL</button>
+    <button class="op" onclick="chooseOp('%')">%</button>
+    <button class="op" onclick="chooseOp('/')">÷</button>
+
+    <button onclick="appendNumber('7')">7</button>
+    <button onclick="appendNumber('8')">8</button>
+    <button onclick="appendNumber('9')">9</button>
+    <button class="op" onclick="chooseOp('*')">×</button>
+
+    <button onclick="appendNumber('4')">4</button>
+    <button onclick="appendNumber('5')">5</button>
+    <button onclick="appendNumber('6')">6</button>
+    <button class="op" onclick="chooseOp('-')">−</button>
+
+    <button onclick="appendNumber('1')">1</button>
+    <button onclick="appendNumber('2')">2</button>
+    <button onclick="appendNumber('3')">3</button>
+    <button class="op" onclick="chooseOp('+')">+</button>
+
+    <button class="span-2" onclick="appendNumber('0')">0</button>
+    <button onclick="appendNumber('.')">.</button>
+    <button class="equals" onclick="calculate()">=</button>
+  </div>
+</div>
+
+<script>
+  let currentInput = '0';
+  let previousInput = '';
+  let operation = null;
+
+  const currEl = document.getElementById('curr');
+  const prevEl = document.getElementById('prev');
+
+  function updateDisplay(){
+    currEl.textContent = currentInput;
+    prevEl.textContent = previousInput ? `${previousInput} ${opSymbol(operation)}` : '';
+  }
+
+  function opSymbol(op){
+    switch(op){
+      case '/': return '÷';
+      case '*': return '×';
+      case '-': return '−';
+      case '+': return '+';
+      case '%': return '%';
+      default: return '';
+    }
+  }
+
+  function appendNumber(num){
+    if(num === '.' && currentInput.includes('.')) return;
+    if(currentInput === '0' && num !== '.'){
+      currentInput = num;
+    } else {
+      currentInput += num;
+    }
+    updateDisplay();
+  }
+
+  function chooseOp(op){
+    if(operation !== null) calculate();
+    previousInput = currentInput;
+    currentInput = '0';
+    operation = op;
+    updateDisplay();
+  }
+
+  function calculate(){
+    if(operation === null || previousInput === '') return;
+    const prev = parseFloat(previousInput);
+    const curr = parseFloat(currentInput);
+    if(isNaN(prev) || isNaN(curr)) return;
+
+    let result;
+    switch(operation){
+      case '+': result = prev + curr; break;
+      case '-': result = prev - curr; break;
+      case '*': result = prev * curr; break;
+      case '/':
+        if(curr === 0){
+          currentInput = 'Error';
+          previousInput = '';
+          operation = null;
+          updateDisplay();
+          return;
+        }
+        result = prev / curr;
+        break;
+      case '%': result = prev % curr; break;
+      default: return;
+    }
+
+    // Trim floating point noise
+    result = Math.round(result * 1e10) / 1e10;
+
+    currentInput = result.toString();
+    previousInput = '';
+    operation = null;
+    updateDisplay();
+  }
+
+  function clearAll(){
+    currentInput = '0';
+    previousInput = '';
+    operation = null;
+    updateDisplay();
+  }
+
+  function deleteLast(){
+    currentInput = currentInput.length > 1 ? currentInput.slice(0, -1) : '0';
+    updateDisplay();
+  }
+
+  // Keyboard support
+  document.addEventListener('keydown', (e) => {
+    if(e.key >= '0' && e.key <= '9') appendNumber(e.key);
+    else if(e.key === '.') appendNumber('.');
+    else if(['+','-','*','/'].includes(e.key)) chooseOp(e.key);
+    else if(e.key === 'Enter' || e.key === '=') calculate();
+    else if(e.key === 'Backspace') deleteLast();
+    else if(e.key === 'Escape') clearAll();
+  });
+
+  updateDisplay();
+</script>
+
+</body>
+</html>

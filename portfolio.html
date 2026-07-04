@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deven Babhulkar — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#16233d;
+    --teal:#2ec4b6;
+    --coral:#ff6b5c;
+    --paper:#f7f6f2;
+    --ink:#16233d;
+    --muted:#5b6577;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+  }
+  h1,h2,h3{font-family:'Sora',sans-serif;}
+  a{color:inherit;text-decoration:none;}
+
+  /* Header */
+  header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:24px 8%;
+    background:var(--navy);
+    color:#fff;
+    position:sticky;
+    top:0;
+    z-index:10;
+  }
+  .logo{
+    font-family:'Sora',sans-serif;
+    font-weight:800;
+    font-size:1.4rem;
+    letter-spacing:-0.02em;
+  }
+  .logo span{color:var(--teal);}
+  nav a{
+    margin-left:28px;
+    font-weight:500;
+    font-size:0.95rem;
+    opacity:0.85;
+    transition:opacity .2s;
+  }
+  nav a:hover{opacity:1;color:var(--teal);}
+  .tagline-bar{
+    text-align:center;
+    padding:10px;
+    background:var(--teal);
+    color:var(--navy);
+    font-weight:600;
+    font-size:0.85rem;
+    letter-spacing:0.04em;
+  }
+
+  section{padding:80px 8%;}
+
+  /* Hero / About */
+  #about{
+    display:flex;
+    gap:60px;
+    align-items:center;
+    flex-wrap:wrap;
+  }
+  .about-img{
+    width:220px;
+    height:220px;
+    border-radius:24px;
+    background:linear-gradient(135deg,var(--teal),var(--coral));
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    font-family:'Sora',sans-serif;
+    font-weight:800;
+    font-size:3rem;
+  }
+  .about-text{flex:1;min-width:280px;}
+  .eyebrow{
+    color:var(--coral);
+    font-weight:700;
+    letter-spacing:0.08em;
+    font-size:0.8rem;
+    text-transform:uppercase;
+  }
+  #about h2{font-size:2.4rem;margin:10px 0 16px;line-height:1.15;}
+  #about p{color:var(--muted);max-width:560px;}
+
+  /* Skills */
+  #skills{background:#fff;}
+  #skills h2{margin-bottom:32px;}
+  .skill-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    gap:16px;
+  }
+  .skill-chip{
+    background:var(--paper);
+    border:1px solid #e4e1d8;
+    border-radius:12px;
+    padding:18px;
+    font-weight:600;
+    text-align:center;
+    transition:transform .2s, border-color .2s;
+  }
+  .skill-chip:hover{transform:translateY(-4px);border-color:var(--teal);}
+
+  /* Projects */
+  #projects h2{margin-bottom:32px;}
+  .project-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:24px;
+  }
+  .project-card{
+    background:#fff;
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 4px 20px rgba(22,35,61,0.08);
+  }
+  .project-thumb{
+    height:140px;
+    background:linear-gradient(135deg,var(--navy),#2b3f66);
+  }
+  .project-body{padding:20px;}
+  .project-body h3{font-size:1.1rem;margin-bottom:8px;}
+  .project-body p{color:var(--muted);font-size:0.92rem;margin-bottom:12px;}
+  .project-link{color:var(--teal);font-weight:600;font-size:0.9rem;}
+
+  /* Resume */
+  #resume{background:var(--navy);color:#fff;text-align:center;}
+  #resume h2{margin-bottom:10px;}
+  #resume p{color:#cfd6e6;margin-bottom:24px;}
+  .btn{
+    display:inline-block;
+    background:var(--coral);
+    color:#fff;
+    padding:14px 32px;
+    border-radius:999px;
+    font-weight:700;
+    transition:opacity .2s;
+  }
+  .btn:hover{opacity:0.88;}
+
+  /* Contact */
+  #contact{text-align:center;}
+  #contact h2{margin-bottom:10px;}
+  .contact-links{margin-top:20px;font-weight:600;}
+  .contact-links a{color:var(--teal);}
+  .contact-links span{color:var(--muted);margin:0 10px;}
+
+  footer{
+    text-align:center;
+    padding:24px;
+    background:#0e1729;
+    color:#8b93a5;
+    font-size:0.85rem;
+  }
+  footer a{color:var(--teal);}
+
+  @media(max-width:600px){
+    header{padding:18px 6%;}
+    nav a{margin-left:14px;font-size:0.85rem;}
+    section{padding:56px 6%;}
+    #about h2{font-size:1.9rem;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Deven<span>.dev</span></div>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+<div class="tagline-bar">CODESOFT WEB DEVELOPMENT INTERN — BUILDING CLEAN, FUNCTIONAL WEB EXPERIENCES</div>
+
+<section id="about">
+  <img src="C:\Users\F0IN\OneDrive\Pictures\Saved Pictures\IMG-20250718-WA0025-01 (2).jpg" alt="Deven Babhulkar" style="width:220px;height:220px;border-radius:24px;object-fit:cover;">
+  <div class="about-text">
+    <div class="eyebrow">About Me</div>
+    <h2>Hi, I'm Deven Babhulkar</h2>
+    <p>I'm a Data Science Engineering student with a passion for data analytics, Python, and problem-solving. I enjoy building practical projects and continuously learning new technologies.</p>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="eyebrow">Skills</div>
+  <h2>What I work with</h2>
+  <div class="skill-grid">
+    <div class="skill-chip">HTML5</div>
+    <div class="skill-chip">CSS3 / Flexbox / Grid</div>
+    <div class="skill-chip">JavaScript</div>
+    <div class="skill-chip">Responsive Design</div>
+    <div class="skill-chip">Git & GitHub</div>
+    <div class="skill-chip">UI Basics</div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="eyebrow">Projects</div>
+  <h2>Things I've built</h2>
+  <div class="project-grid">
+    <div class="project-card">
+      <div class="project-thumb"></div>
+      <div class="project-body">
+        <h3>Landing Page</h3>
+        <p>A responsive landing page built with pure HTML/CSS, focused on layout and visual hierarchy.</p>
+        <a class="project-link" href="landing-page.html">View project →</a>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-thumb" style="background:linear-gradient(135deg,var(--coral),#ffa08e);"></div>
+      <div class="project-body">
+        <h3>JS Calculator</h3>
+        <p>A working calculator app with a CSS grid layout and JavaScript logic for all four operations.</p>
+        <a class="project-link" href="calculator.html">View project →</a>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-thumb" style="background:linear-gradient(135deg,var(--teal),#7fe3d6);"></div>
+      <div class="project-body">
+        <h3>This Portfolio</h3>
+        <p>The site you're viewing right now — my personal portfolio built for my CodeSoft internship.</p>
+        <a class="project-link" href="#about">View project →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="resume">
+  <h2>Resume</h2>
+  <p>Download a copy of my resume to see my full background.</p>
+  <a class="btn" href="#" onclick="alert('Add a link to your resume PDF here, e.g. href=\'resume.pdf\'');return false;">Download Resume</a>
+</section>
+
+<section id="contact">
+  <div class="eyebrow">Get In Touch</div>
+  <h2>Contact Me</h2>
+  <p>Have a project or opportunity in mind? I'd love to hear from you.</p>
+  <div class="contact-links">
+    <a href="mailto:devenbabhulkar12@gmail.com">devenbabhulkar12@gmail.com</a>
+    <span>|</span>
+    <a href="tel:+91 9359370994">+91 9359370994</a>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 Deven Babhulkar. All rights reserved. | <a href="#about">Back to top</a>
+</footer>
+
+</body>
+</html>
